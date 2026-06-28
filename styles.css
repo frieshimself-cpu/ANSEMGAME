@@ -1,0 +1,184 @@
+/* KEYSOUL — global styles. Original work. */
+:root {
+  --bg: #05060f;
+  --ink: #eaf2ff;
+  --accent: #7fd4ff;
+  --gold: #ffd97a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #101a3a 0%, #05060f 60%, #000 100%);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  image-rendering: auto;
+  background: #05060f;
+  /* aspect ratio handled by JS letterboxing inside the canvas */
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(900px 600px at 50% 30%, #0b1026 0%, #05060f 70%, #000 100%);
+  z-index: 10;
+  text-align: center;
+  transition: opacity 0.6s ease;
+}
+
+.overlay.hidden { opacity: 0; pointer-events: none; }
+
+.loading-inner { max-width: 520px; padding: 24px; }
+
+.logo-key {
+  font-size: 64px;
+  filter: drop-shadow(0 0 18px rgba(127, 212, 255, 0.6));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 84px);
+  letter-spacing: 0.22em;
+  margin: 12px 0 4px;
+  background: linear-gradient(180deg, #ffffff, var(--accent) 60%, #4a8fd6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(127, 212, 255, 0.25);
+  font-weight: 800;
+}
+
+.tagline {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--gold);
+  opacity: 0.85;
+  margin: 0 0 26px;
+}
+
+.loadbar {
+  width: 260px;
+  height: 6px;
+  margin: 18px auto 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+#loadbar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 0.25s ease;
+}
+
+#loading-status {
+  font-size: 13px;
+  opacity: 0.7;
+  letter-spacing: 0.08em;
+}
+
+/* Touch controls */
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#touch-controls.hidden { display: none; }
+
+.touch-stick {
+  position: absolute;
+  left: 26px;
+  bottom: 26px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(127, 212, 255, 0.3);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(127, 212, 255, 0.4);
+  border: 2px solid rgba(234, 242, 255, 0.6);
+}
+
+.touch-buttons {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.tbtn {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  font-size: 26px;
+  color: var(--ink);
+  background: rgba(20, 30, 60, 0.7);
+  border: 2px solid rgba(127, 212, 255, 0.4);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tbtn:active { background: rgba(127, 212, 255, 0.4); transform: scale(0.94); }
+.tbtn.small { width: 50px; height: 50px; font-size: 20px; }
+
+/* button placement (roughly a face-button cluster) */
+.touch-buttons .tbtn[data-key="KeyJ"]      { right: 70px; bottom: 0; }
+.touch-buttons .tbtn[data-key="KeyK"]      { right: 0;   bottom: 70px; }
+.touch-buttons .tbtn[data-key="ShiftLeft"] { right: 134px; bottom: 70px; }
+.touch-buttons .tbtn[data-key="KeyL"]      { right: 70px; bottom: 140px; }
+.touch-buttons .tbtn[data-key="Enter"]     { right: 0;   bottom: 0; }
